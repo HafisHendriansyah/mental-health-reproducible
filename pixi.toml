@@ -1,11 +1,9 @@
 [workspace]
 authors = ["Hafis Hendriansyah <hafishendriansyah1@gmail.com>"]
-channels = ['conda-forge']
+channels = ["conda-forge", "bioconda"]
 name = "mental-health-reproducible"
-platforms = ['linux-64']
+platforms = ["linux-64"]
 version = "0.1.0"
-
-[tasks]
 
 [dependencies]
 python = "3.11.*"
@@ -20,3 +18,19 @@ pyyaml = ">=6.0.5,<7"
 nltk = ">=3.10.4,<4"
 xgboost = ">=3.4.2,<4"
 pytorch = ">=2.15.0,<3"
+nbconvert = ">=7.18.0,<8"
+
+[tasks]
+check = { cmd = "python --version && jupyter nbconvert --version", description = "Check Python and notebook execution tools" }
+
+verify-data = { cmd = "sha256sum -c data/raw/SHA256SUMS", description = "Verify raw dataset checksums" }
+
+reproduce = { cmd = "python scripts/reproduce.py", depends-on = ["verify-data"], description = "Execute the original notebook and save the executed copy" }
+
+check-environment = { cmd = "python scripts/check_environment.py", description = "Check computational environment and dependency versions" }
+
+[feature.workflow.dependencies]
+snakemake = "==9.27.2"
+
+[environments]
+workflow = { features = ["workflow"], no-default-feature = true }

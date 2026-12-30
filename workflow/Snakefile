@@ -1,0 +1,36 @@
+rule all:
+    input:
+        "results/executed-notebook.ipynb"
+
+
+rule verify_data:
+    output:
+        touch("results/data_verified.txt")
+    shell:
+        """
+        bash scripts/verify_data.sh
+        touch {output}
+        """
+
+
+rule check_environment:
+    input:
+        "results/data_verified.txt"
+    output:
+        touch("results/environment_checked.txt")
+    shell:
+        """
+        pixi run -e default check-environment
+        touch {output}
+        """
+
+
+rule reproduce_notebook:
+    input:
+        "results/environment_checked.txt"
+    output:
+        "results/executed-notebook.ipynb"
+    shell:
+        """
+        pixi run python scripts/reproduce.py
+        """

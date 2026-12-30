@@ -1,0 +1,33 @@
+name: Reproducibility Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Pixi
+        uses: prefix-dev/setup-pixi@v0.8.8
+        with:
+          pixi-version: v0.87.0
+
+      - name: Verify datasets
+        run: pixi run verify-data
+
+      - name: Check environment
+        run: pixi run check-environment
+
+      - name: Validate Snakemake workflow
+        run: |
+          pixi run -e workflow snakemake \
+            -s workflow/Snakefile \
+            --cores 1 \
+            -n

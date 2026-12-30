@@ -13,3 +13,10 @@ __pycache__/
 # Generated outputs
 results/
 reports/
+
+# Snakemake
+.snakemake/
+
+# Temporary and intermediate files
+*.tmp
+*.log

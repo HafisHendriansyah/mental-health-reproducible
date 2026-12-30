@@ -1,0 +1,19 @@
+project:
+  name: mental-health-reproducible
+  version: "0.1.0"
+  description: "Reproducible mental health text classification analysis"
+
+author:
+  name: Hafis Hendriansyah
+
+source:
+  notebook: "notebooks/mental-health-text-classification-analysis.ipynb"
+  url: "https://www.kaggle.com/code/vedikagupta0/mental-health-text-classification-analysis"
+
+data:
+  directory: "data/raw"
+  checksum_file: "data/raw/SHA256SUMS"
+
+execution:
+  output_directory: "results"
+  output_notebook: "executed-notebook.ipynb"

@@ -1,0 +1,40 @@
+datasets:
+  - filename: mental_heath_unbanlanced.csv
+    path: data/raw/mental_heath_unbanlanced.csv
+    rows: 49612
+    columns: 3
+    column_names:
+      - Unique_ID
+      - text
+      - status
+    role: Original unbalanced dataset
+
+  - filename: mental_heath_feature_engineered-selected-columns.csv
+    path: data/raw/mental_heath_feature_engineered-selected-columns.csv
+    rows: 49612
+    columns: 10
+    column_names:
+      - Unique_ID
+      - text
+      - status
+      - text_length
+      - word_count
+      - num_urls
+      - num_emojis
+      - num_special_chars
+      - num_excess_punct
+      - avg_word_length
+    role: Feature-engineered dataset
+
+  - filename: mental_health_combined_test.csv
+    path: data/raw/mental_health_combined_test.csv
+    rows: 992
+    columns: 2
+    column_names:
+      - text
+      - status
+    role: Test dataset
+
+integrity:
+  checksum_file: data/raw/SHA256SUMS
+  algorithm: SHA256

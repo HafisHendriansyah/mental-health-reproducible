@@ -1,0 +1,7 @@
+name: mental-health-workflow
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- snakemake ==9.27.2
